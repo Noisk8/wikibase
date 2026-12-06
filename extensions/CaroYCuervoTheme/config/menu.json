@@ -1,0 +1,88 @@
+{
+  "portal": "https://www.caroycuervo.gov.co/",
+  "logoDestination": "https://www.caroycuervo.gov.co/",
+  "government": {
+    "url": "https://www.gov.co/",
+    "label": "Ir a Gov.co",
+    "image": "gov-co.png",
+    "alt": "Gobierno de Colombia"
+  },
+  "logos": [
+    {
+      "image": "icc.png",
+      "alt": "Instituto Caro y Cuervo"
+    }
+  ],
+  "items": [
+    {
+      "label": "Inicio",
+      "path": ""
+    },
+    {
+      "label": "Transparencia y acceso a la información pública",
+      "path": "transparencia/"
+    },
+    {
+      "label": "Atención y servicios a la ciudadanía",
+      "path": "atencion-y-servicios-a-la-ciudadania/"
+    },
+    {
+      "label": "Participe",
+      "path": "participe/"
+    },
+    {
+      "label": "Instituto",
+      "path": "instituto/",
+      "children": [
+        {
+          "label": "Sistema integrado de gestión",
+          "path": "https://sig.caroycuervo.gov.co/"
+        }
+      ]
+    },
+    {
+      "label": "Formación",
+      "path": "formacion/",
+      "children": [
+        {
+          "label": "Facultad Seminario Andrés Bello",
+          "path": "facultad-seminario-andres-bello/",
+          "children": [
+            {
+              "label": "Maestría en Lingüística",
+              "path": "facultad-seminario-andres-bello/maestria-en-linguistica/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Bienestar universitario",
+      "path": "bienestar-universitario/"
+    },
+    {
+      "label": "Investigación",
+      "path": "investigacion/",
+      "children": [
+        {
+          "label": "Observatorio Editorial Colombiano",
+          "path": "https://oec.caroycuervo.gov.co/"
+        }
+      ]
+    },
+    {
+      "label": "Sala de prensa",
+      "path": "sala-de-prensa/",
+      "children": [
+        {
+          "label": "Noticias",
+          "path": "noticias/"
+        }
+      ]
+    },
+    {
+      "label": "Wikibase / Datos",
+      "path": "@wiki"
+    }
+  ]
+}

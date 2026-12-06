@@ -23,3 +23,8 @@ $wgResourceModules['site.wmco.interface.styles'] = [
 $wgHooks['BeforePageDisplay'][] = static function ( $out ) {
     $out->addModuleStyles( 'site.wmco.interface.styles' );
 };
+
+# El montaje está disponible al recrear wikibase y jobrunner.
+if ( is_file( "$IP/extensions/CaroYCuervoTheme/extension.json" ) ) {
+    wfLoadExtension( 'CaroYCuervoTheme' );
+}

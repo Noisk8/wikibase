@@ -1,0 +1,20 @@
+{
+  "name": "CaroYCuervoTheme",
+  "version": "1.0.0",
+  "type": "other",
+  "manifest_version": 2,
+  "AutoloadClasses": { "CaroYCuervoHooks": "Hooks.php" },
+  "Hooks": { "BeforePageDisplay": "CaroYCuervoHooks::onBeforePageDisplay" },
+  "MessagesDirs": { "CaroYCuervoTheme": ["i18n"] },
+  "ResourceFileModulePaths": {
+    "localBasePath": "",
+    "remoteExtPath": "CaroYCuervoTheme"
+  },
+  "ResourceModules": {
+    "ext.caroYCuervo.header": {
+      "packageFiles": ["header.js", "config/menu.json"],
+      "styles": ["header.css"],
+      "messages": ["icc-skip", "icc-search", "icc-menu", "icc-nav", "icc-contrast", "icc-smaller", "icc-larger"]
+    }
+  }
+}

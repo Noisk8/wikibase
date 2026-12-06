@@ -46,6 +46,7 @@ services:
     environment: *wiki-environment
     volumes:
       - ./data/config:/config
+      - ./extensions/CaroYCuervoTheme:/var/www/html/extensions/CaroYCuervoTheme:ro
       - ./data/images:/var/www/html/images
       - quickstatements-data:/quickstatements/data
     healthcheck:
@@ -65,6 +66,7 @@ services:
     environment: *wiki-environment
     volumes:
       - ./data/config:/config
+      - ./extensions/CaroYCuervoTheme:/var/www/html/extensions/CaroYCuervoTheme:ro
       - ./data/images:/var/www/html/images
       - quickstatements-data:/quickstatements/data
 
@@ -119,6 +121,7 @@ services:
     restart: unless-stopped
     volumes:
       - ./data/config:/config
+      - ./extensions/CaroYCuervoTheme:/var/www/html/extensions/CaroYCuervoTheme:ro
     environment:
       LANGUAGE: es
       WDQS_PUBLIC_URL: http://localhost:${WDQS_PORT:-8834}/sparql

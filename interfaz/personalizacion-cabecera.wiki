@@ -1,0 +1,55 @@
+Esta guía explica cómo se preparó la cabecera de Wikibase WMCO a partir de una captura del portal del Instituto Caro y Cuervo. Está dirigida a quien mantenga la instancia Docker. La cabecera se configura una vez para las páginas que usan Vector 2022, incluidas las de elementos y propiedades.
+
+== 1. Identificar qué parte de la interfaz había que cambiar ==
+La primera captura mostraba la marca de Wikibase WMCO junto al buscador y al menú de usuario. La segunda mostraba tres filas: la franja de Gov.co, el sello del Instituto junto al buscador y el menú institucional. Para reproducirlas se eligió una extensión local, <code>extensions/CaroYCuervoTheme/</code>. Esto permite conservar los cambios en el repositorio y aplicarlos también fuera de la portada.
+
+== 2. Preparar las imágenes y los colores ==
+De la captura de referencia se recortaron el logo de Gov.co, el sello del Instituto y la franja decorativa. Se guardaron en <code>assets/gov-co.png</code>, <code>assets/icc.png</code> y <code>assets/franja.png</code>. La lupa se guardó como <code>assets/search.svg</code>.
+
+En <code>header.css</code> se definieron variables CSS para el azul de Gov.co (<code>#3666cc</code>) y el gris del menú (<code>#edeef0</code>), tomados de la captura. La tipografía es aproximada. Para reemplazar un logo, coloca el archivo institucional en <code>assets/</code> y actualiza su nombre y texto alternativo en <code>config/menu.json</code>. Quedan pendientes los originales y la guía de uso de marca.
+
+== 3. Separar el menú del código ==
+En <code>config/menu.json</code> se definieron el destino de los logos y los enlaces del menú. Cada entrada tiene un texto (<code>label</code>) y un destino (<code>path</code>). Para añadir un submenú, se agregan entradas en <code>children</code>. El mismo mecanismo permite un tercer nivel. Por ejemplo, el enlace local se definió así:
+
+<pre>{ "label": "Wikibase / Datos", "path": "@wiki" }</pre>
+
+La extensión resuelve <code>@wiki</code> usando el enlace de portada que ya genera Vector. Los logos institucionales llevan al portal y los dos enlaces de Gov.co abren una pestaña nueva. Las rutas y los niveles del menú institucional siguen pendientes de cotejo con el HTML del portal.
+
+== 4. Integrar el buscador y los controles de accesibilidad ==
+En <code>extension.json</code> se registró el módulo ResourceLoader <code>ext.caroYCuervo.header</code>. En <code>Hooks.php</code>, el hook <code>BeforePageDisplay</code> lo carga cuando el skin es <code>vector-2022</code>.
+
+Al cargar la página, <code>header.js</code> localiza la cabecera de Vector, sustituye su marca, inserta la franja de Gov.co antes de la cabecera y el menú después. El campo y el formulario de búsqueda siguen siendo los de Vector, de modo que las sugerencias utilizan la configuración de la wiki. Los textos de los controles están en <code>i18n/es.json</code> e <code>i18n/en.json</code>.
+
+Por debajo de 992 píxeles, el botón «Menú» despliega la navegación. Los botones de submenú comunican su estado mediante <code>aria-expanded</code>. El enlace «Saltar al contenido principal» permite llegar al contenido con el teclado. La barra lateral guarda el contraste y el tamaño de letra en el navegador mediante <code>localStorage</code>.
+
+== 5. Cargar la extensión en Docker ==
+En <code>compose.yaml</code> se añadió el mismo montaje de solo lectura a los servicios <code>wikibase</code> y <code>jobrunner</code>:
+
+<pre>- ./extensions/CaroYCuervoTheme:/var/www/html/extensions/CaroYCuervoTheme:ro</pre>
+
+En <code>data/config/LocalSettings.php</code> y en su plantilla <code>interfaz/LocalSettings.example.php</code> se añadió:
+
+<pre>
+if ( is_file( "$IP/extensions/CaroYCuervoTheme/extension.json" ) ) {
+    wfLoadExtension( 'CaroYCuervoTheme' );
+}
+</pre>
+
+Para aplicar los montajes, ejecuta desde la raíz del proyecto:
+
+<pre>
+docker compose config --quiet
+docker compose up -d --no-deps wikibase jobrunner
+docker compose ps
+</pre>
+
+== 6. Comprobar el resultado ==
+# Abre [[Special:Version|Especial:Versión]] y busca «CaroYCuervoTheme». Si figura instalada pero no aparece la cabecera, comprueba que la cuenta use Vector 2022 y que el navegador tenga JavaScript activo.
+# Abre la portada, recarga sin caché y prueba el buscador con una entidad conocida. Comprueba las sugerencias, el envío de la búsqueda y el menú personal.
+# Reduce la ventana a ancho móvil. Abre «Menú», recorre los submenús con el teclado y comprueba el salto al contenido. Cambia el tamaño de letra y recarga para comprobar que se conserva.
+# Prueba una página de elemento, una propiedad, la edición de declaraciones y una página especial. Repite la navegación con y sin sesión iniciada.
+
+Durante la preparación se validaron Compose, la sintaxis de JavaScript y los archivos JSON y PNG. La comprobación visual en la instancia y la evaluación de accesibilidad con lector de pantalla forman parte de la aceptación del despliegue.
+
+== 7. Volver a la cabecera anterior ==
+Retira el bloque de carga de CaroYCuervoTheme de la configuración activa y de su plantilla. Quita los dos montajes de la extensión en Compose y vuelve a ejecutar el comando de arranque del paso 5. Conserva los volúmenes de datos. Comprueba la portada y [[Special:Version|Especial:Versión]] después de la reversión.

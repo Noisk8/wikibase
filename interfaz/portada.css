@@ -1,8 +1,8 @@
 .wmco-portal {
-  --wmco-ink: #142d28;
-  --wmco-muted: #455c55;
-  --wmco-paper: #fbfaf5;
-  --wmco-line: #d5ded3;
+  --wmco-ink: #172e51;
+  --wmco-muted: #435570;
+  --wmco-paper: #ffffff;
+  --wmco-line: #bfceea;
   margin-block: 1rem 2.5rem;
   color: var(--wmco-ink);
 }
@@ -15,12 +15,12 @@
   padding: clamp(1.4rem, 5vw, 4rem);
   border: 1px solid var(--wmco-line);
   border-radius: 1.5rem;
-  background: radial-gradient(ellipse at 91% 10%, #e0edd5 0%, transparent 50%), var(--wmco-paper);
+  background: radial-gradient(ellipse at 91% 10%, #dae6ff 0%, transparent 50%), var(--wmco-paper);
 }
 
 .wmco-portal .wmco-kicker,
 .wmco-portal .wmco-graph-caption {
-  color: #3e6557;
+  color: #244578;
   font-size: .73rem;
   font-weight: 700;
   letter-spacing: .12em;
@@ -53,19 +53,19 @@
 .wmco-portal .wmco-links a {
   display: inline-block;
   padding: .66rem .95rem;
-  border: 1px solid #2d5b4c;
+  border: 1px solid #3666cc;
   border-radius: .5rem;
   font-weight: 700;
 }
 
 .wmco-portal .wmco-primary a {
-  background: #254d40;
+  background: #172e51;
   color: #fff;
 }
 
 .wmco-portal .wmco-secondary a {
   background: #fff;
-  color: #244f42;
+  color: #1648ab;
 }
 
 .wmco-portal .wmco-graph {
@@ -73,9 +73,9 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: .9rem;
   padding: 1.15rem;
-  border: 1px solid #c0cfbf;
+  border: 1px solid #bfceea;
   border-radius: 1rem;
-  background: #edf4e9;
+  background: #edf3ff;
 }
 
 .wmco-portal .wmco-node {
@@ -86,7 +86,7 @@
   gap: .25rem .55rem;
   margin-top: .35rem;
   padding: .55rem .65rem;
-  border: 1px solid #bdd0c2;
+  border: 1px solid #bfceea;
   border-radius: .45rem;
   background: #fff;
   font-weight: 700;
@@ -100,11 +100,11 @@
 .wmco-portal .wmco-card a,
 .wmco-portal .wmco-graph-note a,
 .wmco-portal .wmco-edge a {
-  color: #186047;
+  color: #1648ab;
 }
 
 .wmco-portal .wmco-node small {
-  color: #53665c;
+  color: #435570;
   font-family: monospace;
   font-weight: 400;
 }
@@ -118,8 +118,8 @@
 .wmco-portal .wmco-graph-note {
   grid-column: 1 / -1;
   padding-top: .7rem;
-  border-top: 1px solid #c0cfbf;
-  color: #43574e;
+  border-top: 1px solid #bfceea;
+  color: #435570;
   font-size: .8rem;
 }
 
@@ -133,17 +133,17 @@
 .wmco-portal .wmco-card {
   padding: 1.2rem 1.35rem;
   border: 1px solid var(--wmco-line);
-  border-top: .25rem solid #358067;
+  border-top: .25rem solid #1648ab;
   border-radius: .8rem;
   background: var(--wmco-paper);
 }
 
 .wmco-portal .wmco-learn {
-  border-top-color: #9b6c29;
+  border-top-color: #1648ab;
 }
 
 .wmco-portal .wmco-edit {
-  border-top-color: #4d6898;
+  border-top-color: #1648ab;
 }
 
 .wmco-portal .wmco-card h2 {
@@ -168,5 +168,82 @@
   .wmco-portal .wmco-hero,
   .wmco-portal .wmco-paths {
     grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Menú dropdown de la portada */
+.wmco-menu {
+  margin-bottom: 1.5rem;
+}
+
+.wmco-menu-details {
+  font-family: Georgia, serif;
+}
+
+.wmco-menu-summary {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  padding: .66rem .95rem;
+  background: #172e51;
+  color: #fff;
+  border: 1px solid #3666cc;
+  border-radius: .5rem;
+  font-weight: 700;
+  cursor: pointer;
+  list-style: none;
+}
+
+.wmco-menu-summary::-webkit-details-marker {
+  display: none;
+}
+
+.wmco-menu-summary::after {
+  content: " ▾";
+  font-size: .85em;
+  opacity: .8;
+}
+
+.wmco-menu-details[open] .wmco-menu-summary::after {
+  content: " ▴";
+}
+
+.wmco-menu-list {
+  margin: .5rem 0 0 0;
+  padding: 0;
+  list-style: none;
+  border: 1px solid #bfceea;
+  border-top: none;
+  border-radius: 0 0 .5rem .5rem;
+  background: #fff;
+  overflow: hidden;
+}
+
+.wmco-menu-list li {
+  border-bottom: 1px solid #edf3ff;
+}
+
+.wmco-menu-list li:last-child {
+  border-bottom: none;
+}
+
+.wmco-menu-list a {
+  display: block;
+  padding: .55rem .95rem;
+  color: #1648ab;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.wmco-menu-list a:hover,
+.wmco-menu-list a:focus {
+  background: #dae6ff;
+  color: #1648ab;
+}
+
+@media (max-width: 880px) {
+  .wmco-menu-summary {
+    width: 100%;
+    justify-content: center;
   }
 }
