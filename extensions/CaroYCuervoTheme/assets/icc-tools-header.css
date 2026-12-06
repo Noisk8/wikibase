@@ -1,0 +1,90 @@
+/* Shared institutional header for the standalone WMCO tools. */
+.icc-tools-header {
+	--icc-blue: #3666cc;
+	--icc-dark-blue: #1648ab;
+	--icc-menu: #edeef0;
+	--icc-text: #253449;
+	font-family: system-ui, sans-serif;
+	color: var(--icc-text);
+	position: relative;
+	z-index: 20;
+	background: #fff;
+	box-shadow: 0 1px 4px #0002;
+}
+.icc-tools-header *, .icc-tools-header *::before, .icc-tools-header *::after { box-sizing: border-box; }
+.icc-tools-gov {
+	min-height: 48px;
+	padding: .35rem clamp(1rem, 6vw, 7rem);
+	display: flex;
+	align-items: center;
+	justify-content: flex-end;
+	background: var(--icc-blue);
+}
+.icc-tools-gov a {
+	display: inline-flex;
+	align-items: center;
+	gap: .75rem;
+	color: #fff;
+	font-size: .9rem;
+	font-weight: 600;
+	text-decoration: none;
+}
+.icc-tools-gov img { width: 112px; height: auto; display: block; }
+.icc-tools-brand {
+	min-height: 96px;
+	padding: .6rem clamp(1rem, 6vw, 7rem);
+	display: flex;
+	align-items: center;
+	gap: clamp(1rem, 3vw, 2.5rem);
+}
+.icc-tools-logo img { display: block; width: auto; max-width: min(36vw, 290px); max-height: 76px; }
+.icc-tools-logo:focus-visible, .icc-tools-menu a:focus-visible, .icc-tools-gov a:focus-visible {
+	outline: 3px solid #111;
+	outline-offset: 3px;
+	box-shadow: 0 0 0 5px #fff;
+}
+.icc-tools-title { font-family: Georgia, serif; font-size: clamp(1.35rem, 2.6vw, 2rem); font-weight: 700; color: #17365f; }
+.icc-tools-subtitle { margin-top: .15rem; color: #4b5e73; font-size: .95rem; }
+.icc-tools-nav { background: var(--icc-menu); border-top: 1px solid #d7dbe1; }
+.icc-tools-nav::after {
+	content: '';
+	display: block;
+	height: 12px;
+	background: var(--icc-dark-blue) url('franja.png') center / cover no-repeat;
+}
+.icc-tools-menu {
+	list-style: none;
+	margin: 0;
+	padding: .15rem clamp(.6rem, 2vw, 2rem);
+	display: flex;
+	align-items: stretch;
+	flex-wrap: wrap;
+	gap: .1rem;
+}
+.icc-tools-menu li { display: flex; align-items: center; }
+.icc-tools-menu a {
+	display: block;
+	padding: .8rem clamp(.55rem, 1.5vw, 1.2rem);
+	color: var(--icc-text);
+	font-size: .9rem;
+	font-weight: 600;
+	text-decoration: none;
+	border-radius: 3px;
+}
+.icc-tools-menu a:hover, .icc-tools-menu a:focus-visible { background: #dce2eb; color: #102c58; }
+.icc-tools-search { margin-left: auto; }
+@media (max-width: 760px) {
+	.icc-tools-brand { min-height: 82px; }
+	.icc-tools-logo img { max-height: 60px; }
+	.icc-tools-menu { padding: .4rem .6rem; }
+	.icc-tools-menu li { flex: 1 1 42%; }
+	.icc-tools-menu a { width: 100%; padding: .65rem .55rem; }
+	.icc-tools-search { margin-left: 0; }
+}
+@media (max-width: 440px) {
+	.icc-tools-gov { justify-content: center; }
+	.icc-tools-brand { gap: .8rem; padding-inline: .75rem; }
+	.icc-tools-logo img { max-width: 39vw; max-height: 52px; }
+	.icc-tools-subtitle { font-size: .82rem; }
+	.icc-tools-menu li { flex-basis: 100%; }
+}

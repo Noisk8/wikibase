@@ -208,3 +208,5 @@ Copia `wmco-interface.css` a `data/config/` y `wmco-brand.png` a `data/images/`.
 Consulta `LocalSettings.example.php` para integrar el registro del CSS y del
 logo. Si usas el formato de URL, ajusta el identificador de la propiedad al
 asignado en la nueva wiki. Revisa también los IDs y enlaces de la portada.
+
+Para saber cómo extender la cabecera institucional a las interfaces WDQS/SPARQL y QuickStatements, y cómo validar y publicar los cambios, consulta [docs/cabecera-sparql-quickstatements.md](docs/cabecera-sparql-quickstatements.md).

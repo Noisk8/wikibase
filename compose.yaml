@@ -121,6 +121,7 @@ services:
     restart: unless-stopped
     volumes:
       - ./data/config:/config
+      - ./config/wdqs-frontend-nginx.conf:/templates/nginx-default.conf.template:ro
       - ./extensions/CaroYCuervoTheme:/var/www/html/extensions/CaroYCuervoTheme:ro
     environment:
       LANGUAGE: es
@@ -143,6 +144,7 @@ services:
     volumes:
       - quickstatements-data:/quickstatements/data
       - ./config/quickstatements-components.conf:/etc/apache2/conf-enabled/quickstatements-components.conf:ro
+      - ./config/quickstatements-index.html:/var/www/html/quickstatements/public_html/index.html:ro
     environment:
       QUICKSTATEMENTS_PUBLIC_URL: http://localhost:${WIKIBASE_PORT:-8080}/tools/quickstatements
       WIKIBASE_PUBLIC_URL: http://localhost:${WIKIBASE_PORT:-8080}
